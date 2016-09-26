@@ -1,0 +1,1 @@
+sunz_corrected: if the band has been sun zenith normalized
