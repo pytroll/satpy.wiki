@@ -70,6 +70,15 @@ cos_zen = xu.cos(zen_xarray)
 ```
 Note that the `xu.something` function also work on numpy arrays.
 
+## Masking data
+
+In DataArrays, masked data is represented with NaN values. Hence the default type is `float64`, but `float32` works also in this case. XArray can't handle masked data for integer data, but in satpy we try to use the special `_FillValue` attribute (in `.attrs`) to handle this case. If you come across a case where this isn't handled properly, contact us.
+
+Masking data from a condition can be done with:
+```python
+result = my_dataarray.where(my_dataarray > 5)
+```
+
 ## Further reading
 
 http://xarray.pydata.org/en/stable/generated/xarray.DataArray.html#xarray.DataArray
