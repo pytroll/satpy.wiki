@@ -16,7 +16,7 @@ my_dataarray = xr.DataArray(my_data, dims=['y', 'x'],
 
 ## Dimensions
 
-In satpy, the dimension of the arrays should include
+In satpy, the dimensions of the arrays should include
 - `x` for the x or pixel dimension
 - `y` for the y or line dimension
 - `bands` for composites
