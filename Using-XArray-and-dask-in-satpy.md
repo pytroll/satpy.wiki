@@ -47,6 +47,8 @@ x_coords = my_dataarray['x']
 my_dataarray['y'] = np.arange(...)
 ```
 
+Most of the time, satpy will fill the coordinates for you, so you just need to provide the dimension names.
+
 ## Attributes
 
 To save metadata, we use the `.attrs` dictionary.
