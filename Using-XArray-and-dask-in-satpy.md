@@ -85,6 +85,8 @@ The data part of the DataArrays we use in satpy are mostly dask Arrays. That all
 
 ## Creation
 
+### From a numpy array
+
 To create a dask array from a numpy array, one can call the `from_array` function:
 ```python
 darr = da.from_array(my_numpy_array, chunks=4096)
@@ -97,7 +99,45 @@ meaning a chunk will be 4096x1024x2 elements in size.
 
 Even more detailed sizes for the chunks can be provided if needed, see the [dask documentation](http://dask.pydata.org/en/latest/array-creation.html#chunks).
 
-## Operations
+### From memmaps or other lazy objects
+
+To avoid loading the data into memory when creating a dask array, other kinds of arrays can be passed to `from_array`. For example, a numpy memmap allows dask to know where the data is, and will only be loaded when the actual values need to be computed. Another example is a hdf5 variable read with h5py.
+
+### Procedural generation of data
+
+Some procedural generation function are available in dask, eg `meshgrid` or `random.random`.
+
+## Operations and how to get actual results
+
+Regular arithmetic operations are provided, and generate another dask array.
+
+```python
+arr1 = da.random.uniform(0, 1000, size=(1000, 1000), chunks=100)
+arr2 = da.random.uniform(0, 1000, size=(1000, 1000), chunks=100)
+arr1 + arr2
+# -> dask.array<add, shape=(1000, 1000), dtype=float64, chunksize=(100, 100)>
+```
+
+In order to compute the actual data, use the `compute` method:
+```python
+(arr1 + arr2).compute()
+-> 
+array([[  898.08811639,  1236.96107629,  1154.40255292, ...,
+         1537.50752674,  1563.89278664,   433.92598566],
+       [ 1657.43843608,  1063.82390257,  1265.08687916, ...,
+         1103.90421234,  1721.73564104,  1276.5424228 ],
+       [ 1620.11393216,   212.45816261,   771.99348555, ...,
+         1675.6561068 ,   585.89123159,   935.04366354],
+       ..., 
+       [ 1533.93265862,  1103.33725432,   191.30794159, ...,
+          520.00434673,   426.49238283,  1090.61323471],
+       [  816.6108554 ,  1526.36292498,   412.91953023, ...,
+          982.71285721,   699.087645  ,  1511.67447362],
+       [ 1354.6127365 ,  1671.24591983,  1144.64848757, ...,
+         1247.37586051,  1656.50487092,   978.28184726]])
+```
+
+
 
 Helpful functions:
 - `map_blocks`
