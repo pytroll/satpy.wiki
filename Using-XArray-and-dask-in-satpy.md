@@ -26,7 +26,17 @@ my_dataarray.sizes['x']
 ```
 
 Coordinates can be defined for those dimensions when it makes sense:
-- 
+- `x` and `y`: they are usually defined when the data's area is an AreaDefinition, and the contain the projection coordinates in x and y.
+- `bands`: they contain the letter of the color they represent, eg `['R', 'G', 'B']` for an RGB composite.
+
+This allows then to select for example a single band like this:
+```python
+red = my_composite.sel(bands='R')
+```
+or even multiple bands:
+```python
+red_and_blue = my_composite.sel(bands=['R', 'B'])
+```
 
 
 
