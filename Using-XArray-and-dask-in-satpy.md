@@ -8,9 +8,9 @@ import xarray as xr
 
 To create such an array, you can do for example
 ```python
-my_dataarrray = xr.DataArray(my_data, dims=['y', 'x'],
-                             coords={'x': np.arange(...)},
-                             attrs={'sensor': 'olci'})
+my_dataarray = xr.DataArray(my_data, dims=['y', 'x'],
+                            coords={'x': np.arange(...)},
+                            attrs={'sensor': 'olci'})
 ```
 `my_data` can be a regular numpy array, a numpy memmap, or, if you want to keep things lazy, a dask array (more on dask later).
 
@@ -35,3 +35,11 @@ Coordinates can be defined for those dimensions when it makes sense:
 ```python
 import dask.array as da
 ```
+
+
+Helpful functions:
+- `map_blocks`
+- `map_overlap`
+- `atop`
+- `store`
+- `tokenize`
