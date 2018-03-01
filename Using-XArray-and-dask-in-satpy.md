@@ -17,7 +17,7 @@ my_dataarray = xr.DataArray(my_data, dims=['y', 'x'],
 ## Dimensions
 
 In satpy, the dimensions of the arrays should include
-- `x` for the x or pixel dimension
+- `x` for the x or column or pixel dimension
 - `y` for the y or line dimension
 - `bands` for composites
 - `time` can also be provided, but we have limited support for it at the moment. Use metadata for common cases (`start_time`, `end_time`)
