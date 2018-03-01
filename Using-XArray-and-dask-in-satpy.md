@@ -81,6 +81,8 @@ Masking data from a condition can be done with:
 result = my_dataarray.where(my_dataarray > 5)
 ```
 
+Result is then analogous to my_dataarray, with values lower or equal to 5 replaced by NaNs.
+
 ## Further reading
 
 http://xarray.pydata.org/en/stable/generated/xarray.DataArray.html#xarray.DataArray
