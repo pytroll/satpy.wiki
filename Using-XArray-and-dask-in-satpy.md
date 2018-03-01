@@ -14,6 +14,8 @@ my_dataarray = xr.DataArray(my_data, dims=['y', 'x'],
 ```
 `my_data` can be a regular numpy array, a numpy memmap, or, if you want to keep things lazy, a dask array (more on dask later).
 
+## Dimensions
+
 In satpy, the dimension of the arrays should include
 - `x` for the x or pixel dimension
 - `y` for the y or line dimension
@@ -24,6 +26,7 @@ Dimensions are accessible through `my_dataarray.dims`. To get the size of a give
 ```python
 my_dataarray.sizes['x']
 ```
+## Coordinates
 
 Coordinates can be defined for those dimensions when it makes sense:
 - `x` and `y`: they are usually defined when the data's area is an AreaDefinition, and the contain the projection coordinates in x and y.
@@ -38,6 +41,38 @@ or even multiple bands:
 red_and_blue = my_composite.sel(bands=['R', 'B'])
 ```
 
+To access the coordinates of the data array, use the following syntax:
+```python
+x_coords = my_dataarray['x']
+my_dataarray['y'] = np.arange(...)
+```
+
+## Attributes
+
+To save metadata, we use the `.attrs` dictionary.
+```python
+my_dataarray.attrs['platform'] = 'Sentinel-3A'
+```
+
+Some metadata that should always be present in our dataarrays:
+- `area` the area of the dataset. This should be handled in the reader.
+- `start_time`, `end_time`
+- `sensor`
+
+## Operations on DataArrays
+
+DataArrays work with regular arithmetic operation as one would expect of eg numpy arrays, with the exception that using an operator on two DataArrays requires both arrays to share the same dimensions, and coordinates if those are defined.
+
+For mathematical functions like cos or log, use the `ufuncs` module:
+```python
+import xarray.ufuncs as xu
+cos_zen = xu.cos(zen_xarray)
+```
+Note that the `xu.something` function also work on numpy arrays.
+
+## Further reading
+
+http://xarray.pydata.org/en/stable/generated/xarray.DataArray.html#xarray.DataArray
 
 
 # Dask
@@ -46,6 +81,7 @@ red_and_blue = my_composite.sel(bands=['R', 'B'])
 import dask.array as da
 ```
 
+The data part of the DataArrays we use in satpy are mostly dask Arrays. That allows use 
 
 Helpful functions:
 - `map_blocks`
