@@ -83,6 +83,8 @@ import dask.array as da
 
 The data part of the DataArrays we use in satpy are mostly dask Arrays. That allows lazy and chunked operations for efficient processing.
 
+## Creation
+
 To create a dask array from a numpy array, one can call the `from_array` function:
 ```python
 darr = da.from_array(my_numpy_array, chunks=4096)
@@ -95,7 +97,7 @@ meaning a chunk will be 4096x1024x2 elements in size.
 
 Even more detailed sizes for the chunks can be provided if needed, see the [dask documentation](http://dask.pydata.org/en/latest/array-creation.html#chunks).
 
-
+## Operations
 
 Helpful functions:
 - `map_blocks`
