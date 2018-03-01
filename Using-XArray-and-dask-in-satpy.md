@@ -137,7 +137,7 @@ array([[  898.08811639,  1236.96107629,  1154.40255292, ...,
          1247.37586051,  1656.50487092,   978.28184726]])
 ```
 
-
+Dask also provides `cos`, `log` and other mathematical function, that you can use with `da.cos`, `da.log`. However, since satpy uses xarrays as standard data structure, prefer the xarray functions when possible (they call in turn the dask counterparts when possible).
 
 Helpful functions:
 - `map_blocks`
