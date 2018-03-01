@@ -51,7 +51,7 @@ my_dataarray['y'] = np.arange(...)
 
 To save metadata, we use the `.attrs` dictionary.
 ```python
-my_dataarray.attrs['platform'] = 'Sentinel-3A'
+my_dataarray.attrs['platform_name'] = 'Sentinel-3A'
 ```
 
 Some metadata that should always be present in our dataarrays:
