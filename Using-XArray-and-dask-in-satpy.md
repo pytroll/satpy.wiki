@@ -116,9 +116,26 @@ Even more detailed sizes for the chunks can be provided if needed, see the [dask
 
 To avoid loading the data into memory when creating a dask array, other kinds of arrays can be passed to `from_array`. For example, a numpy memmap allows dask to know where the data is, and will only be loaded when the actual values need to be computed. Another example is a hdf5 variable read with h5py.
 
+## From XArray to Dask and back
+
+Certain operations are easiest to perform on dask arrays by themselves, especially when certain functions are only available from the dask library. In these cases you can operate on the dask array beneath the DataArray and create a new DataArray when done. Note dask arrays do not support in-place operations. In-place operations on xarray DataArrays will reassign the dask array automatically.
+
+```python
+dask_arr = my_dataarray.data
+dask_arr = dask_arr + 1
+# ... other non-xarray operations ...
+new_dataarr = xr.DataArray(dask_arr, dims=my_dataarray.dims, attrs=my_dataarray.attrs.copy())
+```
+
+Or if the operation should be assigned back to the original DataArray (if and only if the data is the same size):
+
+```python
+my_dataarray.data = dask_arr
+```
+
 ### Procedural generation of data
 
-Some procedural generation function are available in dask, eg `meshgrid` or `random.random`.
+Some procedural generation function are available in dask, eg `meshgrid`, `arange`, or `random.random`.
 
 ## Operations and how to get actual results
 
@@ -131,7 +148,8 @@ arr1 + arr2
 # -> dask.array<add, shape=(1000, 1000), dtype=float64, chunksize=(100, 100)>
 ```
 
-In order to compute the actual data, use the `compute` method:
+In order to compute the actual data during testing, use the `compute` method. In normal SatPy operations you will want the data to be evaluated as late as possible to improve performance so `compute` should only be used when needed.
+
 ```python
 (arr1 + arr2).compute()
 -> 
