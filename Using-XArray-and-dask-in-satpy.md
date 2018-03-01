@@ -81,7 +81,7 @@ http://xarray.pydata.org/en/stable/generated/xarray.DataArray.html#xarray.DataAr
 import dask.array as da
 ```
 
-The data part of the DataArrays we use in satpy are mostly dask Arrays. That allows use 
+The data part of the DataArrays we use in satpy are mostly dask Arrays. That allows lazy and chunked operations for efficient processing.
 
 Helpful functions:
 - `map_blocks`
