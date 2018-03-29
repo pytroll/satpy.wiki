@@ -121,6 +121,14 @@ datasets:
 
 ## The python file
 
+The methods that have to be implemented are:
+- `get_dataset`
+- `get_area_def` for datasets that can have navigation defined as a proj.4 string and an area extent
+The attributes the class must have: 
+- `start_time`
+- `end_time`
+
+
 ```python
 import logging
 from datetime import datetime
