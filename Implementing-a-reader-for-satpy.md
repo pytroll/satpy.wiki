@@ -23,6 +23,10 @@ reader:
 ```
 ### The `file_types` section
 
+Each file type needs to provide:
+ - `file_reader`, the class that will handle the files for this reader, that you will implement in the corresponding python file (see next section)
+ - `file_patterns`, the patterns to match to find files this reader can handle. The syntax to use is basically the same as `format` with the addition of time. See the trollsift package info for more details.
+
 ```yaml
 file_types:
     nc_nwcsaf_cma:
