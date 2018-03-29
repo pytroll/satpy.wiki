@@ -41,6 +41,16 @@ file_types:
 
 ### The datasets section
 
+The datasets section describes each dataset available in the files. The parameters provided are made available to the methods of the implementing class.
+
+Parameters you can define for example are:
+ - name
+ - sensor
+ - resolution
+ - wavelength
+ - polarization
+ - file_type
+
 ```yaml
 datasets:
 
