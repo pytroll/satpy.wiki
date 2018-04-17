@@ -189,6 +189,18 @@ my_new_arr = da.from_delayed(delayed_result, dtype=my_dask_arr1.dtype, shape=my_
 
 Dask Delayed objects can also be computed `delayed_result.compute()` if the array is not needed or if the function doesn't return an array.
 
+http://dask.pydata.org/en/latest/array-api.html#dask.array.from_delayed
+
+### Map dask blocks to non-dask friendly functions
+
+If the complicated operation you need to perform can be vectorized and does not need the entire data array to do its operations you can use `da.map_blocks` to get better performance than creating a delayed function. Similar to delayed functions the inputs to the function are fully computed DataArrays or numpy arrays, but only the individual chunks of the dask array at a time. Note that `map_blocks` must be provided dask arrays and won't function properly on XArray DataArrays.
+
+```
+my_new_arr = da.map_blocks(_complex_operation, my_dask_arr1, my_dask_arr2, dtype=my_dask_arr1.dtype)
+```
+
+http://dask.pydata.org/en/latest/array-api.html#dask.array.core.map_blocks
+
 ## Working with chunked data
 
 Helpful functions:
