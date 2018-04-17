@@ -170,6 +170,25 @@ array([[  898.08811639,  1236.96107629,  1154.40255292, ...,
 
 Dask also provides `cos`, `log` and other mathematical function, that you can use with `da.cos`, `da.log`. However, since satpy uses xarrays as standard data structure, prefer the xarray functions when possible (they call in turn the dask counterparts when possible).
 
+## Wrapping non-dask friendly functions
+
+Some operations are not supported by dask yet or are difficult to convert to take full advantage of dask's multithreaded operations. In these cases you can wrap a function to run on an entire dask array when it is being computed and pass on the result. Note that this requires fully computing all of the dask inputs to the function and are passed as a numpy array or in the case of an XArray DataArray they will be a DataArray with a numpy array underneath. You should *NOT* use dask functions inside the delayed function.
+
+```
+import dask
+import dask.array as da
+
+def _complex_operation(my_arr1, my_arr2):
+    return my_arr1 + my_arr2
+
+delayed_result = dask.delayed(_complex_operation)(my_dask_arr1, my_dask_arr2)
+# to create a dask array to use in the future
+my_new_arr = da.from_delayed(delayed_result, dtype=my_dask_arr1.dtype, shape=my_dask_arr1.shape)
+
+```
+
+Dask Delayed objects can also be computed `delayed_result.compute()` if the array is not needed or if the function doesn't return an array.
+
 ## Working with chunked data
 
 Helpful functions:
