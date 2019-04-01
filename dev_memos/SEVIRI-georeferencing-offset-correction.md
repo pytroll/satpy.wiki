@@ -42,7 +42,7 @@ plt.colorbar(im)
 plt.show()
 ```
 
-[[images/seviri_georef_offset_orig.png]]
+[[/images/seviri_georef_offset_orig.png]]
 
 Now we emulate a geo-referencing offset of 1 pixel in N-W direction. The yellow pixel which was originally measured over
 southern Africa has moved to the northern Atlantic. The other pixels have moved to space and are therefore masked.
@@ -59,7 +59,7 @@ plt.colorbar(im)
 plt.show()
 ```
 
-[[images/seviri_georef_offset_shift.png]]
+[[/images/seviri_georef_offset_shift.png]]
 
 
 Finally we adjust the area definition to match the shifted data. Note that we have to shift the corners in the 
@@ -94,4 +94,4 @@ plt.colorbar(im)
 plt.show()
 ```
 
-[[images/seviri_georef_offset_corr.png]]
+[[/images/seviri_georef_offset_corr.png]]
