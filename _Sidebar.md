@@ -1,7 +1,7 @@
 * [[Home]]
-* [[Implementing-a-reader-for-satpy]]
-* [[Metadata-names]]
+* [[Implementing a reader for satpy|Implementing-a-reader-for-satpy]]
+* [[Metadata names|Metadata-names]]
 * [[Specifications]]
-* [[Using-XArray-and-dask-in-satpy]]
+* [[Using XArray and dask in satpy|Using-XArray-and-dask-in-satpy]]
 * Developer Memos
-    * [[SEVIRI-georeferencing-offset-correction]]
+    * [[SEVIRI georeferencing offset correction|SEVIRI-georeferencing-offset-correction]]
