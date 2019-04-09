@@ -95,3 +95,9 @@ plt.show()
 ```
 
 [[/images/seviri_georef_offset_corr.png]]
+
+From the viewpoint of a pixel in the shifted grid (pre Dec 2017), this is where the nearest neighbour in the corrected grid (post Dec 2017) is located:
+
+[[/images/seviri_georef_offset_nn.png]]
+
+Legend: S=South, E=East, SE=South-East, gray=other. The nearest neighbour remapping was carried out in pyresample with `radius_of_influence=50000.0` and `epsilon=0.01`.
