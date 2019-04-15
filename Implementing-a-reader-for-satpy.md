@@ -1,3 +1,6 @@
+DEPRECATED: See https://satpy.readthedocs.io/en/latest/dev_guide/custom_reader.html for the newest version.
+
+
 In order to add a reader to satpy, you will need to implement two files:
  - a YAML file for describing the files to read and the datasets that are available
  - a python file implementing the actual reading of the datasets and metadata
