@@ -1,3 +1,5 @@
+DEPRECATED: See https://satpy.readthedocs.io/en/latest/dev_guide/xarray_migration.html for the newest version.
+
 # XArray
 
 ```python
