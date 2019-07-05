@@ -100,4 +100,5 @@ From the viewpoint of a pixel in the shifted grid (pre Dec 2017), this is where 
 
 [[/images/seviri_georef_offset_nn.png]]
 
-Legend: S=South, E=East, SE=South-East, gray=other. The nearest neighbour remapping was carried out in pyresample with `radius_of_influence=50000.0` and `epsilon=0.01`.
+Legend: S=South, E=East, SE=South-East, gray=other. This is now the image orientation returned by the `seviri_l1b*` readers. The nearest neighbour remapping was carried out in pyresample with `radius_of_influence=50000.0` and `epsilon=0.01`.
+
