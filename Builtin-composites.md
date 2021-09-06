@@ -1,1 +1,0 @@
-Main page for the description of the builtin composites
