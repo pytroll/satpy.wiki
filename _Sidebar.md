@@ -6,3 +6,4 @@
 * [[Builtin composites|Built-in-composites]]
 * Developer Memos
     * [[SEVIRI georeferencing offset correction|SEVIRI-georeferencing-offset-correction]]
+    * [[MTG IRS reader: data model and design]]
